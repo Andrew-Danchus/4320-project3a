@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stock Visualizer</title>
+</head>
+<body>
+
+    {% if error_message %}
+    <p style="color: red;">{{ error_message }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <label>Stock Symbol</label>
+        <select name="symbol" required>
+            {% for s in symbols %}
+            <option value="{{s}}">{{s}}</option>
+            {% endfor %}
+        </select>
+        <br>
+
+        <label>Chart type</label>
+        <select name="chart_type">
+            <option value="line">Line</option>
+            <option value="bar">Bar</option>
+        </select>
+        <br>
+
+        <label>Time series</label>
+        <select name="time_series">
+            <option value="TIME_SERIES_INTRADAY">Intraday</option>
+            <option value="TIME_SERIES_DAILY">Daily</option>
+            <option value="TIME_SERIES_WEEKLY">Weekly</option>
+            <option value="TIME_SERIES_MONTHLY">Monthly</option>
+        </select>
+        <br>
+
+        <label>Start date</label>
+        <input type="date" name="start_date" required>
+        <br>
+        <label>End date</label>
+        <input type="date" name="end_date" required>
+        <br>
+
+        <button type="submit">Generate chart</button>
+    </form>
+
+    {% if chart_svg %}
+    <img src="{{chart_svg}}">
+    {% endif %}
+
+</body>
+</html>
